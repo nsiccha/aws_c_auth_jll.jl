@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/aws_c_auth_jll.jl",
+    "ref": "dogfood",
+    "sha": "8a81b4e3d4e70cd4bbbc7b47fc821baf0a601353"
+  },
+  "upstream": {
+    "repo": "JuliaBinaryWrappers/aws_c_auth_jll.jl",
+    "ref": "main",
+    "sha": "bf2a89c6eee6470d739281ebfb5f4ce254ef5f65"
+  },
+  "problems": [
+    {
+      "id": "native",
+      "title": "Provide aws-c-auth 1.0.2",
+      "summary": "The aws-c-s3 1.4.1 build requires the 1.0.2 authentication library. The fork supplies 1.0.2+0 for Linux x86_64 only. General lists 1.0.1+0.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "8a81b4e3d4e70cd4bbbc7b47fc821baf0a601353"
+        ],
+        "commits": []
+      },
+      "depends_on": [
+        "nsiccha/Yggdrasil#aws_c_auth"
+      ],
+      "requires": [],
+      "validation": [
+        {
+          "base": "8a81b4e3d4e70cd4bbbc7b47fc821baf0a601353",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load aws_c_auth_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "aws_c_auth_jll 1.0.2+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
